@@ -1,4 +1,4 @@
-\# GameLookup API
+# GameLookup API
 
 
 
@@ -6,85 +6,85 @@ Une API REST publique et gratuite qui retourne toutes les informations sur un je
 
 
 
-\## 🚀 Fonctionnalités
+## 🚀 Fonctionnalités
 
 
 
-\- \*\*Recherche unifiée\*\* : Un seul endpoint pour obtenir toutes les infos d'un jeu
+- **Recherche unifiée** : Un seul endpoint pour obtenir toutes les infos d'un jeu
 
-\- \*\*Sources multiples\*\* : RAWG API, CheapShark, Steam Store API
+- **Sources multiples** : RAWG API, CheapShark, Steam Store API
 
-\- \*\*Cache intelligent\*\* : SQLite avec TTL de 1 heure pour limiter les requêtes externes
+- **Cache intelligent** : SQLite avec TTL de 1 heure pour limiter les requêtes externes
 
-\- \*\*Rate limiting\*\* : Protection contre les abus
+- **Rate limiting** : Protection contre les abus
 
-\- \*\*Documentation interactive\*\* : Swagger UI automatique
+- **Documentation interactive** : Swagger UI automatique
 
-\- \*\*Déploiement gratuit\*\* : Railway, Render ou serveur local
-
-
-
-\## 📋 Données disponibles
+- **Déploiement gratuit** : Railway, Render ou serveur local
 
 
 
-\### Informations générales
-
-\- Nom, description, date de sortie
-
-\- Développeur, éditeur
-
-\- Genres, tags, catégories
-
-\- Notes (Metacritic, RAWG)
-
-\- Images (cover, screenshots)
+## 📋 Données disponibles
 
 
 
-\### Prix et disponibilité
+### Informations générales
 
-\- Prix sur Steam, Epic Games Store, GOG
+- Nom, description, date de sortie
 
-\- Prix normaux vs prix soldés
+- Développeur, éditeur
 
-\- Pourcentage de réduction
+- Genres, tags, catégories
 
-\- Meilleur prix historique
+- Notes (Metacritic, RAWG)
 
-
-
-\### Détails techniques
-
-\- Configuration système requise
-
-\- Plateformes supportées
-
-\- Steam App ID
+- Images (cover, screenshots)
 
 
 
-\## 🛠️ Installation locale
+### Prix et disponibilité
+
+- Prix sur Steam, Epic Games Store, GOG
+
+- Prix normaux vs prix soldés
+
+- Pourcentage de réduction
+
+- Meilleur prix historique
 
 
 
-\### Prérequis
+### Détails techniques
 
-\- Python 3.11+
+- Configuration système requise
 
-\- pip
+- Plateformes supportées
 
-
-
-\### Étapes
+- Steam App ID
 
 
 
-1\. \*\*Cloner le projet\*\*
+## 🛠️ Installation locale
+
+
+
+### Prérequis
+
+- Python 3.11+
+
+- pip
+
+
+
+### Étapes
+
+
+
+1. **Cloner le projet**
 
 ```bash
 
-git clone <votre-repo>
+git clone <votre repo>
 
 cd gamelookup-api
 
@@ -92,7 +92,7 @@ cd gamelookup-api
 
 
 
-2\. \*\*Installer les dépendances\*\*
+2. **Installer les dépendances**
 
 ```bash
 
@@ -102,7 +102,7 @@ pip install -r requirements.txt
 
 
 
-3\. \*\*Configurer les variables d'environnement (optionnel)\*\*
+3. **Configurer les variables d'environnement (optionnel)**
 
 
 
@@ -110,7 +110,7 @@ Créer un fichier `.env` :
 
 ```env
 
-RAWG\_API\_KEY=votre\_cle\_rawg\_ici
+RAWG_API_KEY=votre_cle_rawg_ici
 
 ENVIRONMENT=development
 
@@ -124,11 +124,11 @@ Pour obtenir une clé RAWG gratuite : https://rawg.io/apidocs
 
 
 
-\*\*Note\*\* : Si aucune clé n'est fournie, une clé de démo sera utilisée automatiquement.
+**Note** : Si aucune clé n'est fournie, une clé de démo sera utilisée automatiquement.
 
 
 
-4\. \*\*Lancer l'API\*\*
+4. **Lancer l'API**
 
 ```bash
 
@@ -142,23 +142,23 @@ L'API sera accessible sur `http://localhost:8000`
 
 
 
-\## 📖 Documentation interactive
+## 📖 Documentation interactive
 
 
 
 Une fois l'API lancée, accédez à :
 
-\- \*\*Swagger UI\*\* : http://localhost:8000/docs
+- **Swagger UI** : http://localhost:8000/docs
 
-\- \*\*ReDoc\*\* : http://localhost:8000/redoc
-
-
-
-\## 🔌 Endpoints
+- **ReDoc** : http://localhost:8000/redoc
 
 
 
-\### `GET /api/game/{game\_name}`
+## 🔌 Endpoints
+
+
+
+### `GET /api/game/{game_name}`
 
 
 
@@ -166,7 +166,7 @@ Récupère toutes les informations d'un jeu par son nom.
 
 
 
-\#### Paramètres
+#### Paramètres
 
 
 
@@ -174,25 +174,25 @@ Récupère toutes les informations d'un jeu par son nom.
 
 |-----------|------|--------|-------------|
 
-| `game\_name` | string | Oui | Nom du jeu (path parameter) |
+| `game_name` | string | Oui | Nom du jeu (path parameter) |
 
 
 
-\#### Exemple de requête
+#### Exemple de requête
 
 
 
 ```bash
 
-curl -X GET "http://localhost:8000/api/game/The%20Witcher%203" \\
+curl -X GET "http://localhost:8000/api/game/The%20Witcher%203" 
 
-&#x20; -H "accept: application/json"
+  -H "accept: application/json"
 
 ```
 
 
 
-\#### Exemple de réponse (200 OK)
+#### Exemple de réponse (200 OK)
 
 
 
@@ -200,139 +200,139 @@ curl -X GET "http://localhost:8000/api/game/The%20Witcher%203" \\
 
 {
 
-&#x20; "success": true,
+  "success": true,
 
-&#x20; "data": {
+  "data": {
 
-&#x20;   "name": "The Witcher 3: Wild Hunt",
+    "name": "The Witcher 3: Wild Hunt",
 
-&#x20;   "slug": "the-witcher-3-wild-hunt",
+    "slug": "the-witcher-3-wild-hunt",
 
-&#x20;   "description": "The Witcher 3: Wild Hunt is an action role-playing game...",
+    "description": "The Witcher 3: Wild Hunt is an action role-playing game...",
 
-&#x20;   "release\_date": "2015-05-19",
+    "release_date": "2015-05-19",
 
-&#x20;   "metacritic\_rating": 92,
+    "metacritic_rating": 92,
 
-&#x20;   "rawg\_rating": 4.66,
+    "rawg_rating": 4.66,
 
-&#x20;   "rawg\_ratings\_count": 15234,
+    "rawg_ratings_count": 15234,
 
-&#x20;   "genres": \["Action", "RPG"],
+    "genres": ["Action", "RPG"],
 
-&#x20;   "platforms": \["PC", "PlayStation 4", "Xbox One", "Nintendo Switch"],
+    "platforms": ["PC", "PlayStation 4", "Xbox One", "Nintendo Switch"],
 
-&#x20;   "developers": \["CD PROJEKT RED"],
+    "developers": ["CD PROJEKT RED"],
 
-&#x20;   "publishers": \["CD PROJEKT RED"],
+    "publishers": ["CD PROJEKT RED"],
 
-&#x20;   "tags": \["RPG", "Open World", "Story Rich", "Fantasy"],
+    "tags": ["RPG", "Open World", "Story Rich", "Fantasy"],
 
-&#x20;   "cover\_image": "https://media.rawg.io/media/games/618/618c2031a07bbff6b4f611f10b6bcdbc.jpg",
+    "cover_image": "https://media.rawg.io/media/games/618/618c2031a07bbff6b4f611f10b6bcdbc.jpg",
 
-&#x20;   "screenshots": \[
+    "screenshots": [
 
-&#x20;     "https://media.rawg.io/media/screenshots/...",
+      "https://media.rawg.io/media/screenshots/...",
 
-&#x20;     "https://media.rawg.io/media/screenshots/..."
+      "https://media.rawg.io/media/screenshots/..."
 
-&#x20;   ],
+    ],
 
-&#x20;   "pricing": {
+    "pricing": {
 
-&#x20;     "steam": {
+      "steam": {
 
-&#x20;       "appid": "292030",
+        "appid": "292030",
 
-&#x20;       "current\_price\_usd": 39.99,
+        "current_price_usd": 39.99,
 
-&#x20;       "current\_price\_cad": 53.99,
+        "current_price_cad": 53.99,
 
-&#x20;       "on\_sale": false,
+        "on_sale": false,
 
-&#x20;       "discount\_percent": 0
+        "discount_percent": 0
 
-&#x20;     },
+      },
 
-&#x20;     "epic": {
+      "epic": {
 
-&#x20;       "current\_price": 39.99,
+        "current_price": 39.99,
 
-&#x20;       "normal\_price": 39.99,
+        "normal_price": 39.99,
 
-&#x20;       "on\_sale": false,
+        "on_sale": false,
 
-&#x20;       "discount\_percent": 0
+        "discount_percent": 0
 
-&#x20;     },
+      },
 
-&#x20;     "gog": {
+      "gog": {
 
-&#x20;       "current\_price": 39.99,
+        "current_price": 39.99,
 
-&#x20;       "normal\_price": 39.99,
+        "normal_price": 39.99,
 
-&#x20;       "on\_sale": false,
+        "on_sale": false,
 
-&#x20;       "discount\_percent": 0
+        "discount_percent": 0
 
-&#x20;     },
+      },
 
-&#x20;     "best\_deal": {
+      "best_deal": {
 
-&#x20;       "store": "Steam",
+        "store": "Steam",
 
-&#x20;       "price": 39.99,
+        "price": 39.99,
 
-&#x20;       "discount": 0,
+        "discount": 0,
 
-&#x20;       "historical\_low": 9.99
+        "historical_low": 9.99
 
-&#x20;     }
+      }
 
-&#x20;   },
+    },
 
-&#x20;   "system\_requirements": {
+    "system_requirements": {
 
-&#x20;     "minimum": {
+      "minimum": {
 
-&#x20;       "os": "64-bit Windows 7, 64-bit Windows 8 (8.1)",
+        "os": "64-bit Windows 7, 64-bit Windows 8 (8.1)",
 
-&#x20;       "processor": "Intel CPU Core i5-2500K 3.3GHz / AMD A10-5800K",
+        "processor": "Intel CPU Core i5-2500K 3.3GHz / AMD A10-5800K",
 
-&#x20;       "memory": "6 GB RAM",
+        "memory": "6 GB RAM",
 
-&#x20;       "graphics": "Nvidia GPU GeForce GTX 660 / AMD Radeon HD 7870",
+        "graphics": "Nvidia GPU GeForce GTX 660 / AMD Radeon HD 7870",
 
-&#x20;       "storage": "40 GB available space"
+        "storage": "40 GB available space"
 
-&#x20;     },
+      },
 
-&#x20;     "recommended": {
+      "recommended": {
 
-&#x20;       "os": "64-bit Windows 10",
+        "os": "64-bit Windows 10",
 
-&#x20;       "processor": "Intel Core i7-3770 3.4 GHz / AMD FX-8350 4 GHz",
+        "processor": "Intel Core i7-3770 3.4 GHz / AMD FX-8350 4 GHz",
 
-&#x20;       "memory": "8 GB RAM",
+        "memory": "8 GB RAM",
 
-&#x20;       "graphics": "Nvidia GTX 770 / AMD Radeon R9 290",
+        "graphics": "Nvidia GTX 770 / AMD Radeon R9 290",
 
-&#x20;       "storage": "40 GB available space"
+        "storage": "40 GB available space"
 
-&#x20;     }
+      }
 
-&#x20;   },
+    },
 
-&#x20;   "website": "https://thewitcher.com",
+    "website": "https://thewitcher.com",
 
-&#x20;   "cached": false,
+    "cached": false,
 
-&#x20;   "cache\_expires\_at": "2024-03-22T15:30:00Z"
+    "cache_expires_at": "2024-03-22T15:30:00Z"
 
-&#x20; },
+  },
 
-&#x20; "timestamp": "2024-03-22T14:30:00Z"
+  "timestamp": "2024-03-22T14:30:00Z"
 
 }
 
@@ -340,7 +340,7 @@ curl -X GET "http://localhost:8000/api/game/The%20Witcher%203" \\
 
 
 
-\#### Réponse en cas d'erreur (404 Not Found)
+#### Réponse en cas d'erreur (404 Not Found)
 
 
 
@@ -348,17 +348,17 @@ curl -X GET "http://localhost:8000/api/game/The%20Witcher%203" \\
 
 {
 
-&#x20; "success": false,
+  "success": false,
 
-&#x20; "error": {
+  "error": {
 
-&#x20;   "code": "GAME\_NOT\_FOUND",
+    "code": "GAME_NOT_FOUND",
 
-&#x20;   "message": "Aucun jeu trouvé avec le nom 'JeuInexistant'"
+    "message": "Aucun jeu trouvé avec le nom 'JeuInexistant'"
 
-&#x20; },
+  },
 
-&#x20; "timestamp": "2024-03-22T14:30:00Z"
+  "timestamp": "2024-03-22T14:30:00Z"
 
 }
 
@@ -366,7 +366,7 @@ curl -X GET "http://localhost:8000/api/game/The%20Witcher%203" \\
 
 
 
-\### `GET /api/health`
+### `GET /api/health`
 
 
 
@@ -374,21 +374,21 @@ Vérifier l'état de santé de l'API.
 
 
 
-\#### Exemple de requête
+#### Exemple de requête
 
 
 
 ```bash
 
-curl -X GET "http://localhost:8000/api/health" \\
+curl -X GET "http://localhost:8000/api/health" 
 
-&#x20; -H "accept: application/json"
+  -H "accept: application/json"
 
 ```
 
 
 
-\#### Réponse (200 OK)
+#### Réponse (200 OK)
 
 
 
@@ -396,15 +396,15 @@ curl -X GET "http://localhost:8000/api/health" \\
 
 {
 
-&#x20; "status": "healthy",
+  "status": "healthy",
 
-&#x20; "version": "1.0.0",
+  "version": "1.0.0",
 
-&#x20; "database": "connected",
+  "database": "connected",
 
-&#x20; "cache\_entries": 42,
+  "cache_entries": 42,
 
-&#x20; "uptime\_seconds": 3600
+  "uptime_seconds": 3600
 
 }
 
@@ -412,7 +412,7 @@ curl -X GET "http://localhost:8000/api/health" \\
 
 
 
-\### `GET /api/stats`
+### `GET /api/stats`
 
 
 
@@ -420,21 +420,21 @@ Obtenir des statistiques sur l'utilisation de l'API.
 
 
 
-\#### Exemple de requête
+#### Exemple de requête
 
 
 
 ```bash
 
-curl -X GET "http://localhost:8000/api/stats" \\
+curl -X GET "http://localhost:8000/api/stats" 
 
-&#x20; -H "accept: application/json"
+  -H "accept: application/json"
 
 ```
 
 
 
-\#### Réponse (200 OK)
+#### Réponse (200 OK)
 
 
 
@@ -442,19 +442,19 @@ curl -X GET "http://localhost:8000/api/stats" \\
 
 {
 
-&#x20; "total\_requests": 1523,
+  "total_requests": 1523,
 
-&#x20; "cache\_hits": 987,
+  "cache_hits": 987,
 
-&#x20; "cache\_misses": 536,
+  "cache_misses": 536,
 
-&#x20; "cache\_hit\_rate": 64.8,
+  "cache_hit_rate": 64.8,
 
-&#x20; "total\_games\_cached": 312,
+  "total_games_cached": 312,
 
-&#x20; "active\_cache\_entries": 156,
+  "active_cache_entries": 156,
 
-&#x20; "expired\_cache\_entries": 156
+  "expired_cache_entries": 156
 
 }
 
@@ -462,7 +462,7 @@ curl -X GET "http://localhost:8000/api/stats" \\
 
 
 
-\### `DELETE /api/cache/clear`
+### `DELETE /api/cache/clear`
 
 
 
@@ -470,21 +470,21 @@ Vider tout le cache (nécessite authentification en production).
 
 
 
-\#### Exemple de requête
+#### Exemple de requête
 
 
 
 ```bash
 
-curl -X DELETE "http://localhost:8000/api/cache/clear" \\
+curl -X DELETE "http://localhost:8000/api/cache/clear" 
 
-&#x20; -H "accept: application/json"
+  -H "accept: application/json"
 
 ```
 
 
 
-\#### Réponse (200 OK)
+#### Réponse (200 OK)
 
 
 
@@ -492,11 +492,11 @@ curl -X DELETE "http://localhost:8000/api/cache/clear" \\
 
 {
 
-&#x20; "success": true,
+  "success": true,
 
-&#x20; "message": "Cache vidé avec succès",
+  "message": "Cache vidé avec succès",
 
-&#x20; "entries\_deleted": 312
+  "entries_deleted": 312
 
 }
 
@@ -504,15 +504,15 @@ curl -X DELETE "http://localhost:8000/api/cache/clear" \\
 
 
 
-\## 🚢 Déploiement sur Railway
+## 🚢 Déploiement sur Railway
 
 
 
-\### Méthode 1 : Via GitHub (recommandée)
+### Méthode 1 : Via GitHub (recommandée)
 
 
 
-1\. \*\*Pusher le code sur GitHub\*\*
+1. **Pusher le code sur GitHub**
 
 ```bash
 
@@ -530,83 +530,83 @@ git push -u origin main
 
 
 
-2\. \*\*Créer un compte Railway\*\* : https://railway.app
+2. **Créer un compte Railway** : https://railway.app
 
 
 
-3\. \*\*Nouveau projet\*\*
+3. **Nouveau projet**
 
-&#x20;  - Cliquer sur "New Project"
+   - Cliquer sur "New Project"
 
-&#x20;  - Sélectionner "Deploy from GitHub repo"
+   - Sélectionner "Deploy from GitHub repo"
 
-&#x20;  - Autoriser Railway à accéder à votre repo
+   - Autoriser Railway à accéder à votre repo
 
-&#x20;  - Sélectionner le repository
-
-
-
-4\. \*\*Configuration automatique\*\*
-
-&#x20;  - Railway détecte automatiquement le `requirements.txt`
-
-&#x20;  - Build et déploiement automatiques
+  - Sélectionner le repository
 
 
 
-5\. \*\*Ajouter les variables d'environnement\*\* (optionnel)
+4. **Configuration automatique**
 
-&#x20;  - Dans le dashboard Railway → Variables
+  - Railway détecte automatiquement le `requirements.txt`
 
-&#x20;  - Ajouter `RAWG\_API\_KEY` avec votre clé RAWG
-
-
-
-6\. \*\*Générer un domaine public\*\*
-
-&#x20;  - Settings → Generate Domain
-
-&#x20;  - Votre API sera accessible sur `https://votre-app.up.railway.app`
+  - Build et déploiement automatiques
 
 
 
-\### Méthode 2 : Via Railway CLI
+5. **Ajouter les variables d'environnement** (optionnel)
+
+  - Dans le dashboard Railway → Variables
+
+  - Ajouter `RAWG_API_KEY` avec votre clé RAWG
+
+
+
+6. **Générer un domaine public**
+
+  - Settings → Generate Domain
+
+  - Votre API sera accessible sur `https://votre-app.up.railway.app`
+
+
+
+### Méthode 2 : Via Railway CLI
 
 
 
 ```bash
 
-\# Installer Railway CLI
+# Installer Railway CLI
 
 npm i -g @railway/cli
 
 
 
-\# Login
+# Login
 
 railway login
 
 
 
-\# Initialiser le projet
+# Initialiser le projet
 
 railway init
 
 
 
-\# Déployer
+# Déployer
 
 railway up
 
 
 
-\# Ajouter une variable d'environnement
+# Ajouter une variable d'environnement
 
-railway variables set RAWG\_API\_KEY=votre\_cle\_ici
+railway variables set RAWG_API_KEY=votre_cle_ici
 
 
 
-\# Obtenir l'URL publique
+# Obtenir l'URL publique
 
 railway domain
 
@@ -614,49 +614,49 @@ railway domain
 
 
 
-\## 🚢 Déploiement sur Render
+## 🚢 Déploiement sur Render
 
 
 
-1\. \*\*Créer un compte Render\*\* : https://render.com
+1. **Créer un compte Render** : https://render.com
 
 
 
-2\. \*\*Nouveau Web Service\*\*
+2. **Nouveau Web Service**
 
-&#x20;  - Dashboard → New → Web Service
+  - Dashboard → New → Web Service
 
-&#x20;  - Connecter votre repo GitHub
-
-
-
-3\. \*\*Configuration\*\*
-
-&#x20;  - \*\*Name\*\* : gamelookup-api
-
-&#x20;  - \*\*Environment\*\* : Python 3
-
-&#x20;  - \*\*Build Command\*\* : `pip install -r requirements.txt`
-
-&#x20;  - \*\*Start Command\*\* : `uvicorn main:app --host 0.0.0.0 --port $PORT`
+  - Connecter votre repo GitHub
 
 
 
-4\. \*\*Variables d'environnement\*\* (optionnel)
+3. **Configuration**
 
-&#x20;  - Ajouter `RAWG\_API\_KEY`
+  - **Name** : gamelookup-api
 
+  - **Environment** : Python 3
 
+  - **Build Command** : `pip install -r requirements.txt`
 
-5\. \*\*Déployer\*\*
-
-&#x20;  - Cliquer sur "Create Web Service"
-
-&#x20;  - L'API sera accessible sur `https://votre-app.onrender.com`
+  - **Start Command** : `uvicorn main:app --host 0.0.0.0 --port $PORT`
 
 
 
-\## 🔒 Rate Limiting
+4. **Variables d'environnement** (optionnel)
+
+  - Ajouter `RAWG_API_KEY`
+
+
+
+5. **Déployer**
+
+  - Cliquer sur "Create Web Service"
+
+  - L'API sera accessible sur `https://votre-app.onrender.com`
+
+
+
+## 🔒 Rate Limiting
 
 
 
@@ -664,9 +664,9 @@ L'API implémente un rate limiting pour éviter les abus :
 
 
 
-\- \*\*60 requêtes par minute\*\* par IP
+- **60 requêtes par minute** par IP
 
-\- En cas de dépassement : HTTP 429 (Too Many Requests)
+- En cas de dépassement : HTTP 429 (Too Many Requests)
 
 
 
@@ -674,19 +674,19 @@ L'API implémente un rate limiting pour éviter les abus :
 
 {
 
-&#x20; "success": false,
+ "success": false,
 
-&#x20; "error": {
+ "error": {
 
-&#x20;   "code": "RATE\_LIMIT\_EXCEEDED",
+   "code": "RATE_LIMIT_EXCEEDED",
 
-&#x20;   "message": "Trop de requêtes. Limite : 60 requêtes par minute.",
+   "message": "Trop de requêtes. Limite : 60 requêtes par minute.",
 
-&#x20;   "retry\_after": 45
+   "retry_after": 45
 
-&#x20; },
+ },
 
-&#x20; "timestamp": "2024-03-22T14:30:00Z"
+ "timestamp": "2024-03-22T14:30:00Z"
 
 }
 
@@ -694,31 +694,31 @@ L'API implémente un rate limiting pour éviter les abus :
 
 
 
-\## 💾 Cache
+## 💾 Cache
 
 
 
-\- \*\*Durée\*\* : 1 heure par jeu
+- **Durée** : 1 heure par jeu
 
-\- \*\*Stockage\*\* : SQLite
+- **Stockage** : SQLite
 
-\- \*\*Invalidation\*\* : Automatique après expiration
+- **Invalidation** : Automatique après expiration
 
-\- \*\*Nettoyage\*\* : Automatique toutes les 6 heures
-
-
-
-\## 🧪 Tests
+- **Nettoyage** : Automatique toutes les 6 heures
 
 
 
-\### Exemples de jeux à tester
+## 🧪 Tests
+
+
+
+### Exemples de jeux à tester
 
 
 
 ```bash
 
-\# Jeux populaires
+# Jeux populaires
 
 curl "http://localhost:8000/api/game/Elden%20Ring"
 
@@ -730,7 +730,7 @@ curl "http://localhost:8000/api/game/Red%20Dead%20Redemption%202"
 
 
 
-\# Jeux indépendants
+# Jeux indépendants
 
 curl "http://localhost:8000/api/game/Hades"
 
@@ -740,7 +740,7 @@ curl "http://localhost:8000/api/game/Hollow%20Knight"
 
 
 
-\# Jeux avec caractères spéciaux
+# Jeux avec caractères spéciaux
 
 curl "http://localhost:8000/api/game/Portal%202"
 
@@ -750,11 +750,11 @@ curl "http://localhost:8000/api/game/Half-Life%202"
 
 
 
-\## 📊 Structure des données
+## 📊 Structure des données
 
 
 
-\### Codes d'erreur
+### Codes d'erreur
 
 
 
@@ -762,35 +762,35 @@ curl "http://localhost:8000/api/game/Half-Life%202"
 
 |------|-------------|
 
-| `GAME\_NOT\_FOUND` | Aucun jeu trouvé avec ce nom |
+| `GAME_NOT_FOUND` | Aucun jeu trouvé avec ce nom |
 
-| `RATE\_LIMIT\_EXCEEDED` | Limite de requêtes dépassée |
+| `RATE_LIMIT_EXCEEDED` | Limite de requêtes dépassée |
 
-| `EXTERNAL\_API\_ERROR` | Erreur lors de l'appel à une API externe |
+| `EXTERNAL_API_ERROR` | Erreur lors de l'appel à une API externe |
 
-| `VALIDATION\_ERROR` | Données invalides fournies |
+| `VALIDATION_ERROR` | Données invalides fournies |
 
-| `INTERNAL\_ERROR` | Erreur serveur interne |
-
-
-
-\### Plateformes supportées
+| `INTERNAL_ERROR` | Erreur serveur interne |
 
 
 
-\- PC (Windows, macOS, Linux)
-
-\- PlayStation (PS4, PS5)
-
-\- Xbox (Xbox One, Xbox Series X/S)
-
-\- Nintendo Switch
-
-\- Mobile (iOS, Android)
+### Plateformes supportées
 
 
 
-\## 🤝 Contribution
+- PC (Windows, macOS, Linux)
+
+- PlayStation (PS4, PS5)
+
+- Xbox (Xbox One, Xbox Series X/S)
+
+- Nintendo Switch
+
+- Mobile (iOS, Android)
+
+
+
+## 🤝 Contribution
 
 
 
@@ -798,19 +798,19 @@ Les contributions sont les bienvenues ! Voici comment participer :
 
 
 
-1\. Fork le projet
+1. Fork le projet
 
-2\. Créer une branche (`git checkout -b feature/AmazingFeature`)
+2. Créer une branche (`git checkout -b feature/AmazingFeature`)
 
-3\. Commit les changements (`git commit -m 'Add AmazingFeature'`)
+3. Commit les changements (`git commit -m 'Add AmazingFeature'`)
 
-4\. Push vers la branche (`git push origin feature/AmazingFeature`)
+4. Push vers la branche (`git push origin feature/AmazingFeature`)
 
-5\. Ouvrir une Pull Request
+5. Ouvrir une Pull Request
 
 
 
-\## 📝 Licence
+## 📝 Licence
 
 
 
@@ -818,63 +818,63 @@ Ce projet est sous licence MIT.
 
 
 
-\## 🔗 APIs externes utilisées
+## 🔗 APIs externes utilisées
 
 
 
-\- \*\*RAWG\*\* : https://rawg.io/apidocs (clé gratuite requise)
+- **RAWG** : https://rawg.io/apidocs (clé gratuite requise)
 
-\- \*\*CheapShark\*\* : https://apidocs.cheapshark.com (gratuit, sans clé)
+- **CheapShark** : https://apidocs.cheapshark.com (gratuit, sans clé)
 
-\- \*\*Steam Store\*\* : https://steamapi.xpaw.me (gratuit, sans clé)
-
-
-
-\## 💡 Limitations
+- **Steam Store** : https://steamapi.xpaw.me (gratuit, sans clé)
 
 
 
-\- \*\*RAWG API\*\* : 20,000 requêtes/mois (gratuit)
-
-\- \*\*Cache\*\* : Réduit considérablement les appels externes
-
-\- \*\*Rate limiting\*\* : 60 req/min pour protéger l'infrastructure
+## 💡 Limitations
 
 
 
-\## 📞 Support
+- **RAWG API** : 20,000 requêtes/mois (gratuit)
+
+- **Cache** : Réduit considérablement les appels externes
+
+- **Rate limiting** : 60 req/min pour protéger l'infrastructure
+
+
+
+## 📞 Support
 
 
 
 Pour toute question ou problème :
 
-\- Ouvrir une issue sur GitHub
+- Ouvrir une issue sur GitHub
 
-\- Consulter la documentation interactive : `/docs`
-
-
-
-\## 🗺️ Roadmap
+- Consulter la documentation interactive : `/docs`
 
 
 
-\- \[ ] Support de SteamGridDB pour plus d'images
-
-\- \[ ] Intégration IGDB pour notes supplémentaires
-
-\- \[ ] Système de favoris utilisateur
-
-\- \[ ] Webhooks pour notifications de prix
-
-\- \[ ] Export CSV/JSON des données
-
-\- \[ ] GraphQL endpoint
+## 🗺️ Roadmap
 
 
 
-\---
+- [ ] Support de SteamGridDB pour plus d'images
+
+- [ ] Intégration IGDB pour notes supplémentaires
+
+- [ ] Système de favoris utilisateur
+
+- [ ] Webhooks pour notifications de prix
+
+- [ ] Export CSV/JSON des données
+
+- [ ] GraphQL endpoint
 
 
 
-\*\*Note\*\* : Cette API est conçue pour un usage éducatif et personnel. Respectez les conditions d'utilisation des APIs externes.
+---
+
+
+
+**Note** : Cette API est conçue pour un usage éducatif et personnel. Respectez les conditions d'utilisation des APIs externes.
 
